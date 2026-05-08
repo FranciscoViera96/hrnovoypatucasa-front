@@ -44,7 +44,6 @@ export class LoginComponent {
       error: (err) => {
         this.cargando = false;
 
-        // AQUÍ ESTÁ LA MAGIA: Evaluamos qué tipo de error mandó el backend
         if (err.status === 403) {
            this.mensajeError = 'Cuenta no verificada. Redirigiendo...';
            setTimeout(() => {

@@ -65,20 +65,20 @@
           <span class="badge bg-success ms-auto">Utilidad: {{ tipSeleccionado.puntajeUtilidad }}/10</span>
         </div>
 
-        <p class="fs-6 lh-base text-dark" style="white-space: pre-line;">
+        <p class="fs-6 lh-base text-dark text-break" style="white-space: pre-line;">
           {{ tipSeleccionado.contenido }}
         </p>
 
         <div class="mt-4 border-top pt-3">
-        <h6 class="fw-bold small text-muted mb-2">Etiquetas Tácticas:</h6>
-        <div class="d-flex flex-wrap gap-2">
-          @for (tag of tipSeleccionado.tags; track tag.tagId) {
+          <h6 class="fw-bold small text-muted mb-2">Etiquetas Tácticas:</h6>
+          <div class="d-flex flex-wrap gap-2">
+            @for (tag of tipSeleccionado.tags; track tag.tagId) {
             <span class="badge border text-dark bg-white shadow-sm px-2 py-1">
               <i class="{{ tag.icono }} me-1 text-danger"></i> {{ tag.nombre }}
             </span>
-          }
+            }
+          </div>
         </div>
-      </div>
       </div>
       
       <div class="modal-footer border-0 bg-light rounded-bottom-4">

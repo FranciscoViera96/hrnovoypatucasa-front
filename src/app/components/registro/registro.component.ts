@@ -26,7 +26,13 @@ export class RegistroComponent {
     this.registroForm = this.fb.group({
       username: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.email]],
-      telefono: ['', [Validators.required]],
+      /*telefono: ['', [Validators.required]],*/
+      telefono: ['', [
+        Validators.required,
+        Validators.minLength(8),
+        Validators.maxLength(8),
+        Validators.pattern('^[0-9]+$') 
+      ]],
       password: ['', [Validators.required, Validators.minLength(6)]],
       confirmPassword: ['', Validators.required]
     }, { validators: this.coincidenPasswords }); // Aplicamos la validación cruzada
@@ -51,20 +57,30 @@ export class RegistroComponent {
     this.mensajeError = null;
     this.mensajeExito = null;
 
-    // Quitamos confirmPassword porque al backend no le interesa
-    const { confirmPassword, ...datosRegistro } = this.registroForm.value;
+    // Extraemos los valores del formulario
+    const formValues = this.registroForm.value;
+
+    // MAGIA: Armamos el número completo para la BD (ej: "569" + "12345678")
+    const telefonoCompleto = '569' + formValues.telefono;
+
+    // Preparamos el objeto exacto que pide la API, ignorando el confirmPassword
+    const datosRegistro = {
+      username: formValues.username,
+      email: formValues.email,
+      telefono: telefonoCompleto, // Mandamos el número fusionado
+      password: formValues.password
+    };
 
     this.authService.registrar(datosRegistro).subscribe({
       next: (res) => {
         this.cargando = false;
         this.mensajeExito = '¡Registro exitoso! Iniciando protocolo de verificación...';
 
-        // Lo mandamos a verificación pasándole su username oculto
         setTimeout(() => {
           this.router.navigate(['/verificacion'], {
             queryParams: { u: datosRegistro.username }
           });
-        }, 3000); // 1.5 segundos para que alcance a leer
+        }, 3000);
       },
       error: (err) => {
         this.cargando = false;

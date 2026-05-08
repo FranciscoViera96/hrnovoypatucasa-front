@@ -114,4 +114,13 @@ export class AuthService {
     // Corregido: ya no duplicamos /Usuario porque apiUrl ya lo trae
     return this.http.post(`${this.apiUrl}/reenviar-codigo`, { username });
   }
+
+  solicitarCodigoRecuperacion(email: string) {
+    return this.http.post(`${this.apiUrl}/Usuario/forgot-password`, { email });
+  }
+
+  resetearContrasena(payload: any) {
+    // payload trae: { email, token, newPassword }
+    return this.http.post(`${this.apiUrl}/Usuario/reset-password`, payload);
+  }
 }

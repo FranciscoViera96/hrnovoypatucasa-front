@@ -17,13 +17,14 @@
       <form [formGroup]="loginForm" (ngSubmit)="iniciarSesion()">
 
         <div class="mb-4">
-          <label class="form-label text-white-50 small fw-bold mb-1">Nombre de Usuario</label>
+          <label class="form-label text-white-50 small fw-bold mb-1">Usuario o Correo Electrónico</label>
           <div class="input-group">
             <span class="input-group-text bg-dark border-secondary text-secondary">
-              <i class="bi bi-person-fill"></i>
+              <i class="bi bi-person-badge"></i> <!-- Cambié el ícono a uno más genérico -->
             </span>
+            <!-- Mantenemos el formControlName="username" para no romper el payload -->
             <input type="text" class="form-control bg-dark text-white border-secondary shadow-none"
-                   formControlName="username" placeholder="Tu usuario">
+                   formControlName="username" placeholder="Tu usuario o correo">
           </div>
         </div>
 

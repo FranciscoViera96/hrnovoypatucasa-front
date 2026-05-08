@@ -1,6 +1,4 @@
 .navbar {
-  transition: all 0.3s ease;
-
   .nav-link {
     font-weight: 600;
     letter-spacing: 0.5px;
@@ -11,46 +9,16 @@
       color: white;
       background-color: rgba(255, 255, 255, 0.1);
     }
-    /* Estilo para el botón activo */
+
     &.active {
       color: white !important;
-      background-color: #dc3545; /* bg-danger de Bootstrap para que combine */
+      background-color: #dc3545;
     }
   }
 }
 
-/* NUEVOS ESTILOS PARA EL POPUP */
-.w-lg-auto {
-  @media (min-width: 992px) {
-    width: auto !important;
-  }
-}
-
-.profile-dropdown {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  min-width: 260px;
-  background-color: #212529;
-  border: 1px solid #495057;
-  z-index: 1050;
-  animation: slideDown 0.2s ease-out forwards;
-  /* En móviles, queremos que ocupe todo el ancho o se acomode a la izquierda para no salirse */
-  @media (max-width: 991px) {
-    position: relative;
-    width: 100%;
-    margin-top: 10px !important;
-  }
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* El fondo negro semitransparente que pone Bootstrap cuando se abre el menú */
+::ng-deep .offcanvas-backdrop.show {
+  opacity: 0.7;
+  backdrop-filter: blur(3px);
 }

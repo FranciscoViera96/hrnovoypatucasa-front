@@ -40,9 +40,28 @@
           <div class="col-12 col-md-6">
             <label class="form-label text-white-50 small fw-bold mb-1">Teléfono Móvil</label>
             <div class="input-group">
-              <span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-telephone-fill"></i></span>
-              <input type="text" class="form-control bg-dark text-white border-secondary shadow-none" formControlName="telefono" placeholder="+569...">
+              <!-- El prefijo fijo visual -->
+              <span class="input-group-text bg-dark border-secondary text-white-50 fw-bold">+56 9</span>
+
+              <!-- El input que solo recibe 8 números -->
+              <input type="text" class="form-control bg-dark text-white border-secondary shadow-none"
+                     formControlName="telefono" placeholder="12345678" maxlength="8">
             </div>
+
+            <!-- MENSAJES DE VALIDACIÓN AJUSTADOS -->
+            @if (registroForm.get('telefono')?.invalid && (registroForm.get('telefono')?.dirty || registroForm.get('telefono')?.touched)) {
+            <div>
+              @if (registroForm.get('telefono')?.hasError('required')) {
+              <small class="text-danger mt-1 d-block" style="font-size: 0.75rem;">El teléfono es obligatorio.</small>
+              }
+              @if (registroForm.get('telefono')?.hasError('minlength') || registroForm.get('telefono')?.hasError('maxlength')) {
+              <small class="text-danger mt-1 d-block" style="font-size: 0.75rem;">Debe tener exactamente 8 números.</small>
+              }
+              @if (registroForm.get('telefono')?.hasError('pattern')) {
+              <small class="text-danger mt-1 d-block" style="font-size: 0.75rem;">Ingresa solo números.</small>
+              }
+            </div>
+            }
           </div>
         </div>
 
