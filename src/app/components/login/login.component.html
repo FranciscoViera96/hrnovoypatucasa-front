@@ -28,7 +28,13 @@
         </div>
 
         <div class="mb-4">
-          <label class="form-label text-white-50 small fw-bold mb-1">Contraseña</label>
+          <div class="d-flex justify-content-between align-items-end mb-1">
+            <label class="form-label text-white-50 small fw-bold mb-0">Contraseña</label>
+            <!-- AQUÍ EL BOTÓN DE RECUPERAR -->
+            <a routerLink="/recuperar" class="text-danger text-decoration-none small" style="font-size: 0.8rem;">
+              ¿Olvidaste tu contraseña?
+            </a>
+          </div>
           <div class="input-group">
             <span class="input-group-text bg-dark border-secondary text-secondary">
               <i class="bi bi-shield-lock-fill"></i>

@@ -18,3 +18,39 @@
     }
   }
 }
+
+/* NUEVOS ESTILOS PARA EL POPUP */
+.w-lg-auto {
+  @media (min-width: 992px) {
+    width: auto !important;
+  }
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 260px;
+  background-color: #212529;
+  border: 1px solid #495057;
+  z-index: 1050;
+  animation: slideDown 0.2s ease-out forwards;
+  /* En móviles, queremos que ocupe todo el ancho o se acomode a la izquierda para no salirse */
+  @media (max-width: 991px) {
+    position: relative;
+    width: 100%;
+    margin-top: 10px !important;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
