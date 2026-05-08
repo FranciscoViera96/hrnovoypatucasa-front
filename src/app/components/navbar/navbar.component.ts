@@ -24,8 +24,19 @@ export class NavbarComponent {
   }
 
   cerrarSesion() {
+    // 1. Matamos el fondo oscuro (backdrop) de Bootstrap a la fuerza
+    const backdrop = document.querySelector('.offcanvas-backdrop');
+    if (backdrop) {
+      backdrop.remove();
+    }
+
+    // 2. Restauramos el scroll del cuerpo de la página por si se quedó bloqueado
+    document.body.style.overflow = 'auto';
+    document.body.style.paddingRight = '0';
+
+    // 3. Ahora sí, nos deslogueamos con seguridad
     this.authService.logout();
-    this.menuPerfilAbierto = false;
+    this.authStore.limpiarSesion(); // Aseguramos que el store quede en cero
     this.router.navigate(['/login']);
   }
 
