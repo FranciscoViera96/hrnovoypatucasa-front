@@ -1,0 +1,29 @@
+.shadow-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shadow-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.text-truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.modal.show {
+  display: block;
+  backdrop-filter: blur(5px);
+}
+
+/* Fuerza al navegador a respetar los "Enter" del texto largo */
+.cuerpo-noticia {
+  white-space: pre-line;
+}

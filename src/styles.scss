@@ -1,1 +1,43 @@
 /* You can add global styles to this file, and also import other style files */
+/* Importar los iconos */
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+/* Importar el diseño principal de Bootstrap */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+
+/*body {*/
+  /* MUY IMPORTANTE: Empuja el contenido hacia abajo para que el navbar fijo no lo tape */
+  /*padding-top: 20px;*/
+  /* OPCIÓN A: Color de fondo sólido (Este gris claro hace que las tarjetas blancas destaquen) */
+  /*background-color: #eddc6d;*/
+  /* OPCIÓN B: Si quieres imagen, comenta la línea de arriba y descomenta estas: */
+  /*
+  background-image: url('assets/fondo-tactico.jpg'); 
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  */
+/*}*/
+
+/* Importaciones de Bootstrap que ya tienes... */
+
+html, body {
+  min-height: 100vh;
+}
+
+body {
+  /* Empuja el contenido para que el Navbar fijo no lo tape */
+  padding-top: 20px;
+  /* Tu color amarillo/crema actual va aquí */
+  background-color: #f4d03f;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ¡LA MAGIA! Le decimos a Angular que su etiqueta principal se expanda al máximo */
+app-root {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}

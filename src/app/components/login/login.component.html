@@ -1,0 +1,65 @@
+<div class="container d-flex justify-content-center align-items-center" style="min-height: calc(100vh - 76px);">
+  <div class="card shadow-lg border-0 rounded-4" style="max-width: 400px; width: 100%; background-color: #212529;">
+
+    <div class="card-body p-5">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold text-white mb-2">Iniciar Sesión</h2>
+        <p class="text-white-50 small">Ingresa a tu cuenta para continuar.</p>
+      </div>
+
+      @if (mensajeError) {
+      <div class="alert alert-danger d-flex align-items-center py-2 px-3 mb-4 rounded-3 border-danger shadow-sm">
+        <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+        <small class="fw-bold lh-sm">{{ mensajeError }}</small>
+      </div>
+      }
+
+      <form [formGroup]="loginForm" (ngSubmit)="iniciarSesion()">
+
+        <div class="mb-4">
+          <label class="form-label text-white-50 small fw-bold mb-1">Nombre de Usuario</label>
+          <div class="input-group">
+            <span class="input-group-text bg-dark border-secondary text-secondary">
+              <i class="bi bi-person-fill"></i>
+            </span>
+            <input type="text" class="form-control bg-dark text-white border-secondary shadow-none"
+                   formControlName="username" placeholder="Tu usuario">
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label text-white-50 small fw-bold mb-1">Contraseña</label>
+          <div class="input-group">
+            <span class="input-group-text bg-dark border-secondary text-secondary">
+              <i class="bi bi-shield-lock-fill"></i>
+            </span>
+            <input [type]="verClave ? 'text' : 'password'" class="form-control bg-dark text-white border-secondary shadow-none border-end-0"
+                   formControlName="password" placeholder="••••••••">
+            <button class="btn btn-outline-secondary border-secondary bg-dark text-secondary shadow-none"
+                    type="button" (click)="verClave = !verClave">
+              <i class="bi" [ngClass]="verClave ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-danger w-100 fw-bold py-2 rounded-3 shadow-sm mt-2"
+                [disabled]="loginForm.invalid || cargando">
+
+          @if (cargando) {
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Iniciando...
+          } @else {
+          <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar Sesión
+          }
+
+        </button>
+      </form>
+
+      <div class="text-center mt-4 pt-3 border-top border-secondary">
+        <span class="text-white-50 small">¿No tienes cuenta? </span>
+        <a routerLink="/registro" class="text-danger text-decoration-none fw-bold small">Regístrate aquí</a>
+      </div>
+
+    </div>
+  </div>
+</div>

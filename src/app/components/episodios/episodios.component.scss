@@ -1,0 +1,31 @@
+.shadow-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shadow-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Corta el texto largo para que todas las tarjetas midan igual */
+.text-truncate-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.modal.show {
+  display: block;
+  /* El backdrop-filter ya lo puse inline en el HTML para asegurar que funcione */
+}
+
+/* Estiliza un poco el reproductor de audio nativo para que no se vea tan tosco */
+audio::-webkit-media-controls-enclosure {
+  border-radius: 5px;
+  background-color: #f8f9fa;
+}

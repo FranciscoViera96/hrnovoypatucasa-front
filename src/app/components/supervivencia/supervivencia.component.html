@@ -1,0 +1,91 @@
+<div class="container py-5">
+  <div class="row mb-4 justify-content-center">
+    <div class="col-12 text-center">
+      <h2 class="display-6 fw-bold text-dark mb-2">TIPS Y CONSEJOS</h2>
+      <p class="text-secondary small">Toca una tarjeta para saber como mejorar tu semana</p>
+    </div>
+  </div>
+
+  @if (cargando) {
+    <div class="d-flex justify-content-center my-5">
+      <div class="spinner-border text-success" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+    </div>
+  } @else {
+    <div class="row g-3">
+      @for (tip of tips; track tip.tipId) {
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card h-100 border-0 shadow-sm shadow-hover cursor-pointer rounded-4" (click)="verDetalle(tip)">
+            <div class="card-body p-3">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge bg-danger" style="font-size: 0.7rem;">{{ tip.categoria }}</span>
+                <span class="badge bg-success rounded-circle shadow-sm" style="width: 25px; height: 25px; display: inline-flex; align-items: center; justify-content: center;">
+                  {{ tip.puntajeUtilidad }}
+                </span>
+              </div>
+              
+              <h6 class="card-title fw-bold mb-2 lh-sm">{{ tip.titulo }}</h6>
+              <p class="card-text text-secondary small text-truncate-3 mb-0">
+                {{ tip.contenido }}
+              </p>
+            </div>
+            <div class="card-footer bg-white border-0 pt-0 pb-3 px-3">
+              <div class="d-flex flex-wrap gap-1">
+                @for (tag of tip.tags; track tag.tagId) {
+                  <span class="badge bg-light text-dark border shadow-sm" style="font-size: 0.7rem;">
+                    <i [class]="tag.icono" class="me-1 text-danger"></i>
+                  </span>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+@if (tipSeleccionado) {
+<div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+    <div class="modal-content border-0 rounded-4 shadow-lg">
+      
+      <div class="modal-header border-0 bg-light rounded-top-4">
+        <div>
+          <span class="badge bg-danger mb-1">{{ tipSeleccionado.categoria }}</span>
+          <h5 class="modal-title fw-bold text-dark lh-sm">{{ tipSeleccionado.titulo }}</h5>
+        </div>
+        <button type="button" class="btn-close ms-auto align-self-start mt-1" (click)="cerrarModal()"></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="text-muted small"><i class="bi bi-clock"></i> Actualizado: {{ tipSeleccionado.fechaActualizacion | date:'dd/MM/yyyy' }}</span>
+          <span class="badge bg-success ms-auto">Utilidad: {{ tipSeleccionado.puntajeUtilidad }}/10</span>
+        </div>
+
+        <p class="fs-6 lh-base text-dark" style="white-space: pre-line;">
+          {{ tipSeleccionado.contenido }}
+        </p>
+
+        <div class="mt-4 border-top pt-3">
+        <h6 class="fw-bold small text-muted mb-2">Etiquetas Tácticas:</h6>
+        <div class="d-flex flex-wrap gap-2">
+          @for (tag of tipSeleccionado.tags; track tag.tagId) {
+            <span class="badge border text-dark bg-white shadow-sm px-2 py-1">
+              <i class="{{ tag.icono }} me-1 text-danger"></i> {{ tag.nombre }}
+            </span>
+          }
+        </div>
+      </div>
+      </div>
+      
+      <div class="modal-footer border-0 bg-light rounded-bottom-4">
+        <button type="button" class="btn btn-secondary w-100 rounded-pill fw-bold" (click)="cerrarModal()">Entendido</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+}

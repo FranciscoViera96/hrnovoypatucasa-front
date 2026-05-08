@@ -1,0 +1,87 @@
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h2 class="display-5 fw-bold text-dark">La Real</h2>
+    <p class="lead text-secondary">Enterate de las noticias más importantes ahorrandote FakeNews y farandula</p>
+  </div>
+  <div class="row g-4">
+    @for (noticia of noticias; track noticia.noticiaId) {
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100 shadow-sm border-0 shadow-hover cursor-pointer" (click)="verDetalle(noticia)">
+
+        @if (noticia.imagenUrl && noticia.imagenUrl.trim() !== '') {
+        <img [src]="noticia.imagenUrl" class="card-img-top object-fit-cover" style="height: 200px;" alt="Imagen noticia">
+        } @else {
+        <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+          <span>No hay imagen disponible</span>
+        </div>
+        }
+
+        <div class="card-body">
+          <span class="badge bg-danger mb-2">{{ noticia.categoria }}</span>
+          <h5 class="card-title fw-bold">{{ noticia.titulo }}</h5>
+          <p class="card-text text-muted text-truncate-2">{{ noticia.resumen }}</p>
+
+          <div class="mt-3">
+            @for (tag of noticia.nombresTags; track tag) {
+            <span class="badge border text-dark bg-light me-1 fs-6 shadow-sm">{{ tag }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+
+@if (noticiaSeleccionada) {
+<div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.8);">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+    <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+
+      <div class="modal-header border-0 bg-light pb-2 mt-1">
+        <h4 class="modal-title fw-bold text-dark lh-sm">{{ noticiaSeleccionada.titulo }}</h4>
+        <button type="button" class="btn-close" (click)="cerrarModal()"></button>
+      </div>
+
+      <div class="modal-body p-0 bg-white">
+
+        @if (noticiaSeleccionada.imagenUrl && noticiaSeleccionada.imagenUrl.trim() !== '') {
+        <img [src]="noticiaSeleccionada.imagenUrl" class="img-fluid w-100" style="max-height: 350px; object-fit: cover;">
+        }
+
+        <div class="p-4">
+          <div class="d-flex align-items-center gap-2 mb-4">
+            <span class="badge bg-danger">{{ noticiaSeleccionada.categoria }}</span>
+            <span class="text-muted small ms-auto">ID: #{{ noticiaSeleccionada.noticiaId }}</span>
+          </div>
+
+          <p class="fs-5 lh-base cuerpo-noticia text-dark">{{ noticiaSeleccionada.cuerpo }}</p>
+
+          @if (noticiaSeleccionada.notaVerificacion && noticiaSeleccionada.notaVerificacion.trim() !== '') {
+          <div class="alert alert-warning mt-4 border-warning shadow-sm">
+            <h6 class="fw-bold mb-1">📻 Comentario del Podcast:</h6>
+            {{ noticiaSeleccionada.notaVerificacion }}
+          </div>
+          }
+
+          @if (noticiaSeleccionada.fuenteUrl && noticiaSeleccionada.fuenteUrl.trim() !== '') {
+          <div class="mt-4 border-top pt-3">
+            <a [href]="noticiaSeleccionada.fuenteUrl" target="_blank" class="text-primary text-decoration-none fw-bold">
+              <i class="bi bi-link-45deg fs-5"></i> Leer fuente original
+            </a>
+          </div>
+          }
+        </div>
+      </div>
+
+      <div class="modal-footer border-0 pt-3 bg-light">
+        @if (noticiaSeleccionada.episodioRelacionadoId) {
+        <button class="btn btn-dark rounded-3 px-4 shadow-sm fw-bold">🎧 Episodio Relacionado</button>
+        }
+        <button type="button" class="btn btn-outline-secondary rounded-3 px-4 fw-bold" (click)="cerrarModal()">Cerrar</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+}

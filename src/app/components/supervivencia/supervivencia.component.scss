@@ -1,0 +1,24 @@
+.shadow-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shadow-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1) !important;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Corta el texto a 3 líneas y pone puntos suspensivos (...) */
+.text-truncate-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.modal.show {
+  display: block;
+}

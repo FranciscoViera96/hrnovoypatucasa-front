@@ -1,0 +1,20 @@
+.navbar {
+  transition: all 0.3s ease;
+
+  .nav-link {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+    color: #bdc3c7;
+
+    &:hover {
+      color: white;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    /* Estilo para el botón activo */
+    &.active {
+      color: white !important;
+      background-color: #dc3545; /* bg-danger de Bootstrap para que combine */
+    }
+  }
+}
