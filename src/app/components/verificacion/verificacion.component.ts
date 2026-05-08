@@ -1,92 +1,3 @@
-// import { Component, OnInit } from '@angular/core';
-// import { CommonModule } from '@angular/common';
-// import { FormsModule } from '@angular/forms';
-// import { Router, ActivatedRoute } from '@angular/router';
-// import { AuthService } from '../../services/auth.service';
-
-// @Component({
-//   selector: 'app-verificacion',
-//   standalone: true,
-//   imports: [CommonModule, FormsModule],
-//   template: `
-//   <div class="container d-flex justify-content-center align-items-center" style="min-height: calc(100vh - 76px);">
-//     <div class="card shadow-lg border-0 rounded-4" style="max-width: 400px; width: 100%; background-color: #212529;">
-//       <div class="card-body p-5 text-center">
-//         <i class="bi bi-shield-check text-danger" style="font-size: 3rem;"></i>
-//         <h3 class="fw-bold text-white mt-3 mb-2">Verificación Requerida</h3>
-//         <p class="text-white-50 small mb-4">Ingresa el código enviado a tu correo o teléfono para activar tu cuenta.</p>
-
-//         @if (mensajeError) {
-//           <div class="alert alert-danger py-2 px-3 mb-3 rounded-3 shadow-sm"><small class="fw-bold">{{ mensajeError }}</small></div>
-//         }
-        
-//         @if (mensajeExito) {
-//           <div class="alert alert-success py-2 px-3 mb-3 rounded-3 shadow-sm"><small class="fw-bold">{{ mensajeExito }}</small></div>
-//         }
-
-//         <input type="text" class="form-control bg-dark text-white border-secondary mb-3 text-center fs-5 tracking-widest" 
-//                placeholder="123456" [(ngModel)]="codigo" maxlength="6" [disabled]="mensajeExito !== null">
-
-//         <button class="btn btn-danger w-100 fw-bold py-2 rounded-3 shadow-sm mb-3" (click)="verificar()" [disabled]="mensajeExito !== null">
-//           Activar Cuenta
-//         </button>
-        
-//         <button class="btn btn-link text-secondary text-decoration-none small" (click)="volverLogin()">
-//           Volver al Login
-//         </button>
-//       </div>
-//     </div>
-//   </div>
-//   `
-// })
-// export class VerificacionComponent implements OnInit {
-//   codigo: string = '';
-//   mensajeError: string | null = null;
-//   mensajeExito: string | null = null; // <- Agregamos la variable
-//   usernameRecibido: string = '';
-
-//   constructor(
-//     private authService: AuthService,
-//     private router: Router,
-//     private route: ActivatedRoute
-//   ) { }
-
-//   ngOnInit() {
-//     this.route.queryParams.subscribe((params: any) => {
-//       this.usernameRecibido = params['u'] || '';
-//     });
-//   }
-
-//   verificar() {
-//     if (this.codigo.length < 6) {
-//       this.mensajeError = 'El código debe tener 6 dígitos.';
-//       return;
-//     }
-
-//     this.mensajeError = null;
-
-//     this.authService.verificarCuenta({
-//       username: this.usernameRecibido,
-//       token: this.codigo
-//     }).subscribe({
-//       next: (res: any) => {
-//         // AQUÍ MOSTRAMOS EL ÉXITO Y ESPERAMOS ANTES DE SALTAR
-//         this.mensajeExito = '¡CUENTA VERIFICADA CON ÉXITO!';
-
-//         setTimeout(() => {
-//           this.router.navigate(['/login']);
-//         }, 1500);
-//       },
-//       error: (err: any) => {
-//         this.mensajeError = err.error?.message || 'Código inválido o expirado.';
-//       }
-//     });
-//   }
-
-//   volverLogin() {
-//     this.router.navigate(['/login']);
-//   }
-// }
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -113,10 +24,12 @@ import { AuthService } from '../../services/auth.service';
           <div class="alert alert-success py-2 px-3 mb-3 rounded-3 shadow-sm"><small class="fw-bold">{{ mensajeExito }}</small></div>
         }
 
+        <!-- Bloqueamos solo si cuentaVerificada es true -->
         <input type="text" class="form-control bg-dark text-white border-secondary mb-3 text-center fs-5 tracking-widest" 
-               placeholder="123456" [(ngModel)]="codigo" maxlength="6" [disabled]="mensajeExito !== null">
+               placeholder="123456" [(ngModel)]="codigo" maxlength="6" [disabled]="cuentaVerificada">
 
-        <button class="btn btn-danger w-100 fw-bold py-2 rounded-3 shadow-sm mb-3" (click)="verificar()" [disabled]="mensajeExito !== null">
+        <!-- Bloqueamos solo si cuentaVerificada es true -->
+        <button class="btn btn-danger w-100 fw-bold py-2 rounded-3 shadow-sm mb-3" (click)="verificar()" [disabled]="cuentaVerificada">
           Activar Cuenta
         </button>
         
@@ -126,7 +39,7 @@ import { AuthService } from '../../services/auth.service';
           
           <button class="btn btn-outline-secondary btn-sm rounded-3 shadow-none" 
                   (click)="pedirNuevoCodigo()" 
-                  [disabled]="tiempoEspera > 0 || reenviando || mensajeExito === '¡CUENTA VERIFICADA CON ÉXITO!'">
+                  [disabled]="tiempoEspera > 0 || reenviando || cuentaVerificada">
             
             @if (reenviando) {
               <span class="spinner-border spinner-border-sm me-1"></span> Transmitiendo...
@@ -149,10 +62,12 @@ import { AuthService } from '../../services/auth.service';
 export class VerificacionComponent implements OnInit {
   codigo: string = '';
   mensajeError: string | null = null;
-  mensajeExito: string | null = null; 
+  mensajeExito: string | null = null;
   usernameRecibido: string = '';
 
-  // Variables para el reenvío de código
+  // NUEVA VARIABLE: Solo bloquea los inputs si la cuenta ya está verificada
+  cuentaVerificada: boolean = false;
+
   reenviando: boolean = false;
   tiempoEspera: number = 0;
   intervalo: any;
@@ -182,6 +97,7 @@ export class VerificacionComponent implements OnInit {
       token: this.codigo
     }).subscribe({
       next: (res: any) => {
+        this.cuentaVerificada = true; // Bloquea todo
         this.mensajeExito = '¡CUENTA VERIFICADA CON ÉXITO!';
 
         setTimeout(() => {
@@ -194,7 +110,6 @@ export class VerificacionComponent implements OnInit {
     });
   }
 
-  // MÉTODO NUEVO: Solicita el reenvío al backend
   pedirNuevoCodigo() {
     if (this.tiempoEspera > 0 || !this.usernameRecibido) return;
 
@@ -207,6 +122,13 @@ export class VerificacionComponent implements OnInit {
         this.reenviando = false;
         this.mensajeExito = '¡Nuevo código enviado a tu correo!';
         this.iniciarTemporizador();
+
+        // Limpiamos el mensaje de éxito a los 5 segundos para que no estorbe visualmente
+        setTimeout(() => {
+          if (!this.cuentaVerificada) {
+            this.mensajeExito = null;
+          }
+        }, 3000);
       },
       error: (err: any) => {
         this.reenviando = false;
@@ -215,10 +137,9 @@ export class VerificacionComponent implements OnInit {
     });
   }
 
-  // MÉTODO NUEVO: Maneja la cuenta regresiva de 60 segundos
   iniciarTemporizador() {
     this.tiempoEspera = 60;
-    
+
     if (this.intervalo) {
       clearInterval(this.intervalo);
     }

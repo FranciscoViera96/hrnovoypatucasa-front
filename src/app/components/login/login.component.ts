@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { Router, RouterLink } from '@angular/router';
+import { AuthStore } from '../../store/auth.store'; // <-- 1. Importamos el Store
 
 @Component({
   selector: 'app-login',
@@ -11,11 +12,13 @@ import { Router, RouterLink } from '@angular/router';
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit { // <-- 2. Implementamos OnInit
   loginForm: FormGroup;
   cargando: boolean = false;
   mensajeError: string | null = null;
   verClave: boolean = false;
+
+  private authStore = inject(AuthStore); // <-- 3. Inyectamos el Store
 
   constructor(
     private fb: FormBuilder,
@@ -28,6 +31,11 @@ export class LoginComponent {
     });
   }
 
+  ngOnInit() {
+    // 4. MAGIA: Apenas carga la pantalla de login, limpiamos la sesión fantasma
+    this.authStore.limpiarSesion();
+  }
+
   iniciarSesion() {
     if (this.loginForm.invalid) return;
 
@@ -38,22 +46,19 @@ export class LoginComponent {
       next: (res) => {
         this.cargando = false;
         console.log('Ingreso autorizado.');
-        // Si entra bien, lo mandamos al Muro (o al Panel cuando lo tengas)
         this.router.navigate(['/muro']);
       },
       error: (err) => {
         this.cargando = false;
 
         if (err.status === 403) {
-           this.mensajeError = 'Cuenta no verificada. Redirigiendo...';
-           setTimeout(() => {
-             // Le pasamos el username por la URL sin que se dé cuenta
-             this.router.navigate(['/verificacion'], { 
-               queryParams: { u: this.loginForm.get('username')?.value } 
-             });
-           }, 1500);
+          this.mensajeError = 'Cuenta no verificada. Redirigiendo...';
+          setTimeout(() => {
+            this.router.navigate(['/verificacion'], {
+              queryParams: { u: this.loginForm.get('username')?.value }
+            });
+          }, 1500);
         } else {
-          // Cualquier otro error (ej. 400 Bad Request por clave mala)
           this.mensajeError = err.error?.message || 'Credenciales inválidas o servidor desconectado.';
         }
       }
