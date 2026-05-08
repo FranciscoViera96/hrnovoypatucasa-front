@@ -27,11 +27,12 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './components/navbar/navbar.component'; // <-- Importamos
+import { FooterComponent } from './components/footer/footer.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NavbarComponent], // <-- Lo agregamos a los imports (borra el Muro de aquí si estaba)
+  imports: [RouterOutlet, NavbarComponent, FooterComponent], // <-- Lo agregamos a los imports (borra el Muro de aquí si estaba)
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
